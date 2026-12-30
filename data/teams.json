@@ -1310,7 +1310,7 @@
     "verifiedAt": null
   },
   {
-    "name": "Guararapes Beisebol",
+    "name": "Beisebol Guararapes",
     "state": "SP",
     "city": "Guararapes",
     "url": "https://www.instagram.com/guararapesbeisebol/",
@@ -2136,6 +2136,36 @@
     "url": "https://www.instagram.com/maragatosbeisebol/",
     "logo": "https://i.imgur.com/HxLaIlH.jpeg",
     "slug": "maragatos-beisebol-canoas",
+    "source": "Lista-base enviada pelo usuário",
+    "verifiedAt": null
+  },
+  {
+    "name": "Toledo Wild Pigs",
+    "state": "PR",
+    "city": "Toledo",
+    "url": "https://www.instagram.com/toledowildpigs/",
+    "logo": null,
+    "slug": "toledo-wild-pigs",
+    "source": "Lista-base enviada pelo usuário",
+    "verifiedAt": null
+  },
+  {
+    "name": "Softball Goiânia",
+    "state": "GO",
+    "city": "Goiânia",
+    "url": "https://www.instagram.com/softball.goiania/",
+    "logo": null,
+    "slug": "softball-goiania",
+    "source": "Lista-base enviada pelo usuário",
+    "verifiedAt": null
+  },
+  {
+    "name": "Softball Abadia de Goiás",
+    "state": "GO",
+    "city": "Abadia de Goiás",
+    "url": "https://www.instagram.com/timeoficialabadiadegoias/",
+    "logo": null,
+    "slug": "softball-abadia-de-goias",
     "source": "Lista-base enviada pelo usuário",
     "verifiedAt": null
   }
