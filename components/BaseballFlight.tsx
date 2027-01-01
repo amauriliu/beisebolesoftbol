@@ -51,7 +51,7 @@ export default function BaseballFlight() {
     <section ref={sectionRef} className="baseball-flight-section" aria-label="O seu time está aqui">
       <div className="baseball-flight-section__inner">
         <span className="baseball-flight-section__eyebrow">Faça parte do jogo</span>
-        <h2>O seu time está aqui!</h2>
+        <h2 ref={messageRef}>O seu time está aqui!</h2>
         <p>Encontre sua equipe no diretório ou ajude a ampliar o mapa do beisebol e softbol no Brasil.</p>
         <img
           ref={ballRef}
