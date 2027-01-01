@@ -162,7 +162,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .footer-brand .brand-logo{width:64px;height:64px}
 .footer-brand{min-height:64px}
 
-/* Animação da bola: trajetória vinculada diretamente à rolagem */
+/* Animação da bola: sprite de 8 quadros sincronizado com a rolagem */
 .baseball-flight-section{
   position:relative;
   isolation:isolate;
@@ -230,13 +230,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   left:0;
   top:0;
   display:block;
-  width:clamp(100px,12vw,160px);
-  height:auto;
-  object-fit:contain;
+  width:clamp(190px,22vw,280px);
+  aspect-ratio:1;
+  background-image:url('/assets/animacao/ball_allstars.png');
+  background-repeat:no-repeat;
+  background-size:800% 100%;
+  background-position:0 0;
   opacity:0;
-  transform:translate3d(-150px,12vh,0);
+  transform:translate3d(-300px,10vh,0);
   transform-origin:center;
-  will-change:transform,opacity;
+  will-change:transform,opacity,background-position;
   filter:drop-shadow(0 12px 12px #0005);
   pointer-events:none;
   user-select:none;
@@ -247,11 +250,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .baseball-flight-section__copy{padding:0 7vw}
   .baseball-flight-section h2{font-size:clamp(42px,11.5vw,66px)}
   .baseball-flight-section p{max-width:90%;font-size:12px}
-  .baseball-flight-section__ball{width:clamp(78px,20vw,112px)}
-}
-@media(prefers-reduced-motion:reduce){
-  .baseball-flight-section{height:auto;min-height:320px;margin-bottom:38px;background:#f4c542}
-  .baseball-flight-section__inner{position:relative;top:auto;height:auto;min-height:320px;clip-path:none}
-  .baseball-flight-section h2{clip-path:none!important}
-  .baseball-flight-section__ball{display:block;position:absolute;left:8vw;top:18vh;opacity:1;transform:none;}
+  .baseball-flight-section__ball{width:clamp(140px,34vw,190px)}
 }
