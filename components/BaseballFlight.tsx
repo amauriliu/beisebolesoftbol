@@ -26,7 +26,7 @@ export default function BaseballFlight() {
       frame = 0;
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      const progress = Math.max(0, Math.min(1, (vh * 0.82 - rect.top) / (rect.height + vh * 0.18)));
+      const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
       const x = -9 + progress * 118;
       const arc = Math.sin(progress * Math.PI);
       const y = 56 - arc * 43;
