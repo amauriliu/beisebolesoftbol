@@ -169,7 +169,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   width:100vw;
   margin:0 0 54px calc(50% - 50vw);
   height:190vh;
-  overflow:clip;
+  overflow:visible;
   color:#fff;
   background:#f4c542;
 }
@@ -179,7 +179,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   height:100vh;
   min-height:500px;
   width:100%;
-  overflow:hidden;
+  overflow:visible;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -225,8 +225,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   line-height:1.8;
 }
 .baseball-flight-section__ball{
-  position:absolute;
-  z-index:2;
+  position:fixed;
+  z-index:50;
   left:0;
   top:0;
   display:block;
@@ -253,5 +253,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .baseball-flight-section{height:auto;min-height:320px;margin-bottom:38px;background:#f4c542}
   .baseball-flight-section__inner{position:relative;top:auto;height:auto;min-height:320px;clip-path:none}
   .baseball-flight-section h2{clip-path:none!important}
-  .baseball-flight-section__ball{display:none}
+  .baseball-flight-section__ball{display:block;position:absolute;left:8vw;top:18vh;opacity:1;transform:none;}
 }
