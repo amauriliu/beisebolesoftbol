@@ -162,13 +162,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .footer-brand .brand-logo{width:64px;height:64px}
 .footer-brand{min-height:64px}
 
-/* Animação da bola: sprite de 16 quadros, começando embaixo e subindo */
+/* Animação da bola — sprite de 16 quadros, movimento ligado ao scroll */
 .baseball-flight-section{
   position:relative;
   isolation:isolate;
-  width:100vw;
-  margin:0 0 54px calc(50% - 50vw);
+  width:100%;
   height:190vh;
+  margin:0 0 54px;
   overflow:visible;
   color:#fff;
   background:#f4c542;
@@ -176,20 +176,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .baseball-flight-section__inner{
   position:sticky;
   top:0;
-  height:100vh;
-  min-height:500px;
-  width:100%;
-  overflow:visible;
+  z-index:2;
   display:flex;
   align-items:center;
   justify-content:center;
+  width:100%;
+  height:100vh;
+  min-height:500px;
   padding:40px 22px;
+  overflow:visible;
+  background:transparent;
+}
+.baseball-flight-section__inner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
   background:linear-gradient(112deg,#f4c542 0%,#f4c542 48%,#e9ad2f 48%,#e9ad2f 100%);
   clip-path:polygon(0 0,100% 0,100% 82%,0 100%);
+  pointer-events:none;
 }
 .baseball-flight-section__copy{
   position:relative;
-  z-index:1;
+  z-index:2;
   width:min(100%,1100px);
   padding:0 5vw;
   pointer-events:none;
@@ -226,32 +235,54 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 .baseball-flight-section__ball{
   position:fixed;
-  z-index:50;
+  z-index:1;
   left:0;
   top:0;
   display:block;
-  width:480px;
-  height:960px;
+  width:clamp(280px,31.25vw,400px);
+  aspect-ratio:1 / 2;
+  height:auto;
   background-image:url('/assets/animacao/ball_allstars.png');
   background-repeat:no-repeat;
   background-size:1600% 100%;
   background-position:0 50%;
   opacity:0;
-  transform:translate3d(-240px,70vh,0);
+  transform:translate3d(-50vw,80vh,0);
   transform-origin:center;
   will-change:transform,opacity,background-position;
-  filter:drop-shadow(0 12px 12px #0005);
+  filter:drop-shadow(0 10px 12px #0004);
   pointer-events:none;
   user-select:none;
 }
 @media(max-width:600px){
-  .baseball-flight-section{height:170vh;margin-bottom:38px}
-  .baseball-flight-section__inner{min-height:480px;padding:28px 16px}
-  .baseball-flight-section__copy{padding:0 7vw}
-  .baseball-flight-section h2{font-size:clamp(42px,11.5vw,66px)}
-  .baseball-flight-section p{max-width:90%;font-size:12px}
+  .baseball-flight-section{
+    height:170vh;
+    margin-bottom:38px;
+  }
+  .baseball-flight-section__inner{
+    min-height:480px;
+    padding:28px 16px;
+  }
+  .baseball-flight-section__copy{
+    padding:0 7vw;
+  }
+  .baseball-flight-section h2{
+    font-size:clamp(42px,11.5vw,66px);
+  }
+  .baseball-flight-section p{
+    max-width:90%;
+    font-size:12px;
+  }
   .baseball-flight-section__ball{
-    width:320px;
-    height:640px;
+    width:280px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .baseball-flight-section__ball{
+    display:none;
+  }
+  .baseball-flight-section h2{
+    clip-path:none;
+    will-change:auto;
   }
 }
