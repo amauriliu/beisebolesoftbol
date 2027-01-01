@@ -23,19 +23,20 @@ export default function BaseballFlight() {
       const scrollDistance = Math.max(1, rect.height - viewportHeight);
       const progress = Math.max(0, Math.min(1, -rect.top / scrollDistance));
 
-      // O PNG é uma tira horizontal com 8 quadros quadrados.
-      // Mostramos apenas um quadro por vez, acompanhando a rolagem.
-      const spriteFrame = Math.min(7, Math.max(0, Math.round(progress * 7)));
-      ball.style.backgroundPosition = `${(spriteFrame / 7) * 100}% 0`;
+      // O arquivo tem 16 quadros em uma única linha.
+      const spriteFrame = Math.min(15, Math.max(0, Math.round(progress * 15)));
+      ball.style.backgroundPosition = `${(spriteFrame / 15) * 100}% 50%`;
 
-      const ballWidth = ball.offsetWidth || Math.min(280, viewportWidth * 0.22);
-      const x = -ballWidth + (viewportWidth + ballWidth * 0.15) * progress;
-      const y = viewportHeight * (0.10 + progress * 0.58);
+      // A bola começa embaixo e sobe enquanto a página desce.
+      const ballWidth = ball.offsetWidth || Math.min(480, viewportWidth * 0.42);
+      const ballHeight = ball.offsetHeight || ballWidth * 2;
+      const x = -ballWidth * 0.5 + (viewportWidth + ballWidth) * progress;
+      const centerY = viewportHeight * (0.76 - progress * 0.56);
+      const y = centerY - ballHeight * 0.5;
       const rotation = -140 + progress * 620;
-      const scale = 0.92 + Math.sin(progress * Math.PI) * 0.12;
 
       ball.style.opacity = String(Math.min(1, progress * 7, (1 - progress) * 7));
-      ball.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg) scale(${scale})`;
+      ball.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`;
       message.style.clipPath = `inset(0 ${(1 - Math.min(1, progress * 1.9)) * 100}% 0 0)`;
     };
 
