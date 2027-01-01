@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 export default function BaseballFlight() {
   const sectionRef = useRef<HTMLElement>(null);
-  const ballRef = useRef<HTMLImageElement>(null);
+  const ballRef = useRef<HTMLDivElement>(null);
   const messageRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -13,30 +13,26 @@ export default function BaseballFlight() {
     const message = messageRef.current;
     if (!section || !ball || !message) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
 
     const update = () => {
       frame = 0;
       const rect = section.getBoundingClientRect();
       const viewportHeight = window.innerHeight || 1;
+      const viewportWidth = window.innerWidth || 1;
       const scrollDistance = Math.max(1, rect.height - viewportHeight);
       const progress = Math.max(0, Math.min(1, -rect.top / scrollDistance));
 
-      if (reduceMotion) {
-        // Acessibilidade: manter a bola visível, mas sem movimento automático.
-        ball.style.opacity = "1";
-        ball.style.transform = "translate3d(8vw, 18vh, 0)";
-        message.style.clipPath = "inset(0)";
-        return;
-      }
+      // O PNG é uma tira horizontal com 8 quadros quadrados.
+      // Mostramos apenas um quadro por vez, acompanhando a rolagem.
+      const spriteFrame = Math.min(7, Math.max(0, Math.round(progress * 7)));
+      ball.style.backgroundPosition = `${(spriteFrame / 7) * 100}% 0`;
 
-      const viewportWidth = window.innerWidth || 1;
-      const ballWidth = ball.offsetWidth || Math.min(160, viewportWidth * 0.12);
+      const ballWidth = ball.offsetWidth || Math.min(280, viewportWidth * 0.22);
       const x = -ballWidth + (viewportWidth + ballWidth * 0.15) * progress;
-      const y = viewportHeight * (0.12 + progress * 0.56);
+      const y = viewportHeight * (0.10 + progress * 0.58);
       const rotation = -140 + progress * 620;
-      const scale = 0.82 + Math.sin(progress * Math.PI) * 0.2;
+      const scale = 0.92 + Math.sin(progress * Math.PI) * 0.12;
 
       ball.style.opacity = String(Math.min(1, progress * 7, (1 - progress) * 7));
       ball.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg) scale(${scale})`;
@@ -67,13 +63,11 @@ export default function BaseballFlight() {
           <p>Encontre sua equipe no diretório ou ajude a ampliar o mapa do beisebol e softbol no Brasil.</p>
         </div>
       </div>
-      <img
+      <div
         ref={ballRef}
         className="baseball-flight-section__ball"
-        src="/assets/animacao/ball_allstars.png"
-        alt=""
+        role="presentation"
         aria-hidden="true"
-        draggable={false}
       />
     </section>
   );
