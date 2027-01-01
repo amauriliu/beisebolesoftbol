@@ -166,9 +166,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .baseball-flight-section{
   position:relative;
   isolation:isolate;
-  width:100%;
+  width:100vw;
   height:190vh;
-  margin:0 0 54px;
+  margin:0 0 54px calc(50% - 50vw);
   overflow:visible;
   color:#fff;
   background:#f4c542;
