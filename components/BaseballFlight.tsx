@@ -13,38 +13,59 @@ export default function BaseballFlight() {
     const message = messageRef.current;
     if (!section || !ball || !message) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches) {
       ball.style.display = "none";
-      message.style.clipPath = "inset(0 0 0 0)";
+      message.style.clipPath = "inset(0)";
       return;
     }
 
     let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = section.getBoundingClientRect();
-      const viewport = window.innerHeight || 1;
-      // A animação ocupa todo o trecho em que a seção atravessa a janela.
-      const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (rect.height + viewport)));
-      const x = -16 + progress * 116;
-      const y = -14 + progress * 96;
-      const rotation = progress * 1080;
+    let disposed = false;
 
-      ball.style.opacity = String(Math.max(0, Math.min(1, progress * 8, (1 - progress) * 8)));
-      ball.style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${rotation}deg)`;
-      message.style.clipPath = `inset(0 ${(1 - Math.min(1, progress * 1.8)) * 100}% 0 0)`;
+    // A posição é calculada diretamente a partir da rolagem: sem animação
+    // independente ou inércia, portanto a bola para junto com a página.
+    const render = () => {
+      frame = 0;
+      if (disposed) return;
+
+      const rect = section.getBoundingClientRect();
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const travel = Math.max(1, rect.height - viewportHeight);
+      const progress = Math.max(0, Math.min(1, -rect.top / travel));
+      const ballWidth = ball.getBoundingClientRect().width || Math.min(160, viewportWidth * 0.12);
+
+      const startX = -ballWidth * 0.9;
+      const endX = viewportWidth + ballWidth * 0.15;
+      const x = startX + (endX - startX) * progress;
+      const startY = viewportHeight * 0.12;
+      const endY = viewportHeight * 0.68;
+      const y = startY + (endY - startY) * progress;
+      const rotation = -140 + progress * 620;
+      const scale = 0.82 + Math.sin(progress * Math.PI) * 0.2;
+
+      ball.style.opacity = String(
+        Math.min(1, progress * 7, (1 - progress) * 7)
+      );
+      ball.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg) scale(${scale})`;
+      message.style.clipPath = `inset(0 ${(1 - Math.min(1, progress * 1.9)) * 100}% 0 0)`;
     };
 
     const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
+      if (!frame) frame = window.requestAnimationFrame(render);
     };
-    update();
+
+    render();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    motionPreference.addEventListener("change", schedule);
+
     return () => {
+      disposed = true;
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      motionPreference.removeEventListener("change", schedule);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -63,6 +84,7 @@ export default function BaseballFlight() {
           src="/assets/animacao/ball_allstars.png"
           alt=""
           aria-hidden="true"
+          draggable={false}
         />
       </div>
     </section>
